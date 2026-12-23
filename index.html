@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#173b68">
+  <title>INVALSI Math – Prototipo</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand-mark">∑</div>
+    <div>
+      <div class="eyebrow">PALESTRA DI MATEMATICA</div>
+      <div class="brand-title-row"><h1>INVALSI MATH</h1><span class="brand-byline">by Prof. Roberto Colombo</span></div>
+      <p>Allenamento e strumenti per il docente · Grado 13</p>
+    </div>
+    <span class="prototype-tag">PROTOTIPO 1.2</span>
+  </header>
+
+  <main>
+    <section id="homeView" class="home-view">
+      <div class="home-welcome">
+        <p class="eyebrow blue">BENVENUTO</p>
+        <h2>La matematica si impara<br>un quesito alla volta.</h2>
+        <p class="intro-copy">Uno spazio per allenarsi con i quesiti INVALSI e uno strumento per il docente per organizzare, creare e comporre esercitazioni.</p>
+      </div>
+      <div class="portal-grid">
+        <button class="portal-card student-portal" id="openStudent" type="button">
+          <span class="portal-icon">∑</span>
+          <span class="portal-kicker">PER GLI STUDENTI</span>
+          <strong>ALLENAMENTO</strong>
+          <span class="portal-description">Cerca i quesiti, mettiti alla prova e scopri le spiegazioni dopo aver risposto.</span>
+          <span class="portal-action">Entra nell'area studenti <b>→</b></span>
+        </button>
+        <button class="portal-card teacher-portal" id="openTeacher" type="button">
+          <span class="portal-icon">▤</span>
+          <span class="portal-kicker">PER IL DOCENTE</span>
+          <strong>AREA DOCENTE</strong>
+          <span class="portal-description">Gestisci l'archivio, crea quesiti simili e prepara esercitazioni personalizzate.</span>
+          <span class="portal-action">Entra nell'area docente <b>→</b></span>
+        </button>
+      </div>
+      <p class="home-principle">Meno archivio documentale, più strumento didattico.</p>
+    </section>
+
+    <section id="studentView" hidden>
+      <div class="view-heading">
+        <button class="back-home" id="studentHome" type="button">← Home</button>
+        <div><p class="eyebrow blue">AREA STUDENTI</p><h2>Allenati con i quesiti</h2></div>
+        <span class="stat-card compact-stat"><strong id="totalCount">0</strong><span>quesiti disponibili</span></span>
+      </div>
+      <section class="toolbar" aria-label="Ricerca e filtri">
+        <label class="search-wrap"><span>⌕</span><input id="searchInput" type="search" placeholder="Cerca per argomento, ID o parola chiave…"></label>
+        <select id="areaFilter" aria-label="Filtra per ambito">
+          <option value="">Tutti gli ambiti</option>
+          <option>Numeri</option><option>Spazio e figure</option>
+          <option>Relazioni e funzioni</option><option>Dati e previsioni</option>
+        </select>
+        <select id="typeFilter" aria-label="Filtra per tipologia">
+          <option value="">Tutte le tipologie</option>
+          <option>Manutenzione</option><option>Ricontestualizzazione</option><option>Liceo Scientifico</option><option>Istituto Tecnico</option><option>Liceo Scientifico e Istituto Tecnico</option>
+        </select>
+      </section>
+      <div class="section-heading">
+        <div><p class="eyebrow blue">IL TUO ALLENAMENTO</p><h2>Quesiti disponibili</h2></div>
+        <span id="resultCount" class="muted"></span>
+      </div>
+      <section id="questionList" class="question-grid" aria-live="polite"></section>
+    </section>
+
+    <section id="teacherView" class="teacher-view" hidden>
+      <div class="view-heading">
+        <button class="back-home" id="teacherHome" type="button">← Home</button>
+        <div><p class="eyebrow blue">AREA DOCENTE</p><h2>Strumenti per insegnare</h2></div>
+      </div>
+      <p class="intro-copy teacher-intro">L'area docente raccoglierà gli strumenti per gestire l'archivio e preparare esercitazioni.</p>
+      <div class="teacher-tools">
+        <article class="teacher-tool"><span class="tool-icon">▤</span><div><h3>Gestione archivio</h3><p>Consulta i quesiti e personalizza argomenti, tag e campi utili alla ricerca.</p><span class="tool-status">In progettazione</span></div></article>
+        <article class="teacher-tool"><span class="tool-icon">＋</span><div><h3>Crea un quesito simile</h3><p>Parti da un quesito esistente e prepara una nuova versione con dati e valori differenti.</p><span class="tool-status">In progettazione</span></div></article>
+        <article class="teacher-tool"><span class="tool-icon">⤨</span><div><h3>Componi un'esercitazione</h3><p>Estrai casualmente i quesiti secondo i criteri scelti ed esporta il documento Word, con versione studente e soluzioni docente.</p><span class="tool-status">In progettazione</span></div></article>
+      </div>
+    </section>
+  </main>
+
+
+  <dialog id="detailDialog">
+    <div class="dialog-head">
+      <div><span class="eyebrow blue" id="detailId"></span><h2 id="detailTitle"></h2></div>
+      <button class="close-btn" id="closeDialog" aria-label="Chiudi">×</button>
+    </div>
+    <div id="detailMeta" class="meta-row"></div>
+    <p id="catalogNotice" class="catalog-notice" hidden>Questa scheda è presente nell’archivio catalografico. Per svolgere il quesito, visualizzare il testo e le figure originali, apri il documento INVALSI dalla fonte qui sotto.</p>
+    <section id="practiceArea" class="practice-area">
+      <h3 id="questionHeading">Domanda</h3>
+      <p id="questionText" class="question-text"></p>
+      <img id="questionImage" class="question-image" alt="Figura del quesito" hidden>
+      <div id="optionsList" class="options-list"></div>
+      <button id="submitAnswer" class="submit-btn" type="button" disabled>Conferma risposta</button>
+      <button id="revealAnswer" class="submit-btn reveal-btn" type="button" hidden>Mostra risposta e spiegazione</button>
+      <div id="answerFeedback" class="answer-feedback" hidden>
+        <div class="answer-box"><span id="feedbackLabel">Esito</span><strong id="feedbackAnswer"></strong></div>
+        <div class="detail-block"><h3>Spiegazione didattica</h3><p id="detailExplanation"></p></div>
+      </div>
+    </section>
+    <div class="source-box"><strong>Fonte INVALSI</strong><p id="sourceShort" class="muted"></p><a id="sourceLink" class="source-link" href="#" target="_blank" rel="noopener noreferrer">Apri il quesito originale ↗</a></div>
+    <p class="dialog-foot">Il quesito è mostrato come immagine tratta dal documento originale. La risposta e la spiegazione sono nascoste fino a un clic.</p>
+  </dialog>
+  <dialog id="imageZoomDialog" class="image-zoom-dialog" aria-label="Immagine del quesito ingrandita">
+    <div class="image-zoom-toolbar">
+      <span>Immagine ingrandita · premi ESC per chiudere</span>
+      <button id="closeImageZoom" class="close-btn" type="button" aria-label="Chiudi immagine">×</button>
+    </div>
+    <img id="zoomedQuestionImage" alt="Quesito INVALSI ingrandito">
+  </dialog>
+  <footer>INVALSI MATH · Prototipo didattico · Dati dimostrativi ricavati dal documento INVALSI 2026</footer>
+  <script src="app.js"></script>
+</body>
+</html>
