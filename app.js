@@ -1,4 +1,14 @@
 let questions = [];
+let trash = [];
+let teacherMode = false;
+let teacherAuthenticated = false;
+let editingId = null;
+const STORAGE_KEY = "invalsiMathArchive_v18";
+const LEGACY_STORAGE_KEY = "invalsiMathArchive_v17";
+function statoLabel(q){
+  const stato=q.statoSvolgimento || (q.svoltoInClasse ? "sempre" : "mai");
+  return stato==="sempre" ? "Svolto SEMPRE" : stato==="mai" ? "Non Svolto MAI" : "Magari SÌ";
+}
 const list = document.getElementById("questionList");
 const search = document.getElementById("searchInput");
 const area = document.getElementById("areaFilter");
@@ -9,9 +19,18 @@ async function init(){
   try{
     const response = await fetch("data.json");
     if(!response.ok) throw new Error("Archivio non disponibile");
-    questions = await response.json();
+    const base = await response.json();
+    const saved = localStorage.getItem(STORAGE_KEY);
+    const legacy = localStorage.getItem(LEGACY_STORAGE_KEY);
+    if(saved){ const state=JSON.parse(saved); questions=state.questions||base; trash=state.trash||[]; }
+    else if(legacy){
+      const state=JSON.parse(legacy); questions=state.questions||base; trash=state.trash||[];
+      // Migrazione una tantum: tutti i quesiti partono da Svolto SEMPRE.
+      questions.forEach(q=>{q.statoSvolgimento="sempre";q.svoltoInClasse=true;});
+      localStorage.setItem(STORAGE_KEY,JSON.stringify({questions,trash}));
+    } else questions=base;
     document.getElementById("totalCount").textContent = questions.length;
-    render();
+    render(); renderTeacher();
   }catch(error){
     list.innerHTML = '<div class="empty">Non riesco a caricare data.json. Avvia la cartella tramite un piccolo server locale oppure verifica che il file sia presente.</div>';
   }
@@ -20,8 +39,7 @@ function render(){
   const term = search.value.trim().toLowerCase();
   const filtered = questions.filter(q =>
     (!area.value || q.ambito === area.value) &&
-    (!type.value || q.tipologia === type.value) &&
-    (!term || [q.id,q.argomento,q.ambito,q.tipologia,q.spiegazione].join(" ").toLowerCase().includes(term))
+    (!term || [q.id,q.descrizione,q.argomento,q.ambito,q.spiegazione].join(" ").toLowerCase().includes(term))
   );
   document.getElementById("resultCount").textContent = `${filtered.length} di ${questions.length}`;
   list.innerHTML = "";
@@ -30,9 +48,9 @@ function render(){
     const card=document.createElement("article");
     card.className="q-card";
     card.innerHTML=`
-      <div class="card-top"><span class="q-id">${q.id}</span><span class="level">Livello ${q.livello}</span></div>
-      <h3>${escapeHtml(q.argomento)}</h3>
-      <div class="chips"><span class="chip">${escapeHtml(q.ambito)}</span><span class="chip">${escapeHtml(q.tipologia)}</span></div>
+      <div class="card-top"><span class="q-id">${q.id}</span><span class="level">${statoLabel(q)}</span></div>
+      <h3>${escapeHtml(q.argomento || q.descrizione || "Argomento non indicato")}</h3>
+      <div class="chips"><span class="chip">${escapeHtml(q.ambito||"")}</span><span class="chip">${escapeHtml(q.argomento||"")}</span></div>
       <div class="card-bottom"><span>Grado ${q.grado} · ${q.contenutoDisponibile ? "Allenamento" : "Scheda fonte"}</span><button class="open-btn" type="button">Apri scheda →</button></div>`;
     card.querySelector("button").addEventListener("click",()=>showDetail(q.id));
     list.appendChild(card);
@@ -46,10 +64,10 @@ function showDetail(id){
   const q=questions.find(item=>item.id===id); if(!q)return;
   currentQuestion=q;
   document.getElementById("detailId").textContent=q.id+" · GRADO "+q.grado;
-  document.getElementById("detailTitle").textContent=q.argomento;
+  document.getElementById("detailTitle").textContent=q.argomento || q.descrizione || "Argomento non indicato";
   document.getElementById("detailMeta").innerHTML=[
-    q.ambito,q.dimensione,q.tipologia,"Livello "+q.livello
-  ].map(x=>`<span>${escapeHtml(x)}</span>`).join("");
+    q.ambito,q.argomento,statoLabel(q)
+  ].filter(Boolean).map(x=>`<span>${escapeHtml(x)}</span>`).join("");
 
   const hasOriginalImage = Boolean(q.immagineOriginale);
   const hasPractice = Boolean(q.domanda) || hasOriginalImage;
@@ -135,6 +153,11 @@ function showDetail(id){
     sourceLink.hidden=true;
     sourceLink.removeAttribute("href");
   }
+  if(teacherMode){
+    const edit=document.createElement("button"); edit.type="button"; edit.className="submit-btn"; edit.textContent="Modifica domanda"; edit.addEventListener("click",()=>openEditor(q.id));
+    const del=document.createElement("button"); del.type="button"; del.className="back-home delete-inline"; del.textContent="Sposta nel cestino"; del.addEventListener("click",()=>moveToTrash(q.id));
+    const foot=document.querySelector("#detailDialog .dialog-foot"); foot.replaceChildren(edit,del);
+  }else{ document.querySelector("#detailDialog .dialog-foot").textContent="Il quesito è mostrato come immagine tratta dal documento originale. La risposta e la spiegazione sono nascoste fino a un clic."; }
   dialog.showModal();
 }
 
@@ -171,7 +194,7 @@ document.getElementById("submitAnswer").addEventListener("click",()=>{
   document.getElementById("submitAnswer").disabled=true;
 });
 function escapeHtml(value){return String(value).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
-search.addEventListener("input",render);area.addEventListener("change",render);type.addEventListener("change",render);
+search.addEventListener("input",render);area.addEventListener("change",render);
 document.getElementById("closeDialog").addEventListener("click",()=>dialog.close());
 dialog.addEventListener("click",e=>{if(e.target===dialog)dialog.close();});
 
@@ -189,14 +212,96 @@ document.getElementById("closeImageZoom").addEventListener("click",()=>imageZoom
 imageZoomDialog.addEventListener("click",e=>{if(e.target===imageZoomDialog)imageZoomDialog.close();});
 
 function showView(view){
+  if(view==="teacher" && !teacherAuthenticated) return;
+  teacherMode = view==="teacher";
   document.getElementById("homeView").hidden = view!=="home";
   document.getElementById("studentView").hidden = view!=="student";
   document.getElementById("teacherView").hidden = view!=="teacher";
+  if(teacherMode) renderTeacher();
   window.scrollTo(0,0);
 }
 document.getElementById("openStudent").addEventListener("click",()=>showView("student"));
-document.getElementById("openTeacher").addEventListener("click",()=>showView("teacher"));
+const teacherLoginDialog = document.getElementById("teacherLoginDialog");
+const teacherLoginForm = document.getElementById("teacherLoginForm");
+document.getElementById("openTeacher").addEventListener("click",()=>{
+  document.getElementById("teacherPassword").value = "";
+  document.getElementById("teacherLoginError").hidden = true;
+  teacherLoginDialog.showModal();
+  document.getElementById("teacherPassword").focus();
+});
+document.getElementById("closeTeacherLogin").addEventListener("click",()=>teacherLoginDialog.close());
+teacherLoginForm.addEventListener("submit",e=>{
+  e.preventDefault();
+  const now = new Date();
+  const dailyPassword = String(now.getDate() + (now.getMonth() + 1));
+  const entered = document.getElementById("teacherPassword").value.trim();
+  if(entered !== dailyPassword){
+    document.getElementById("teacherLoginError").hidden = false;
+    document.getElementById("teacherPassword").select();
+    return;
+  }
+  teacherAuthenticated = true;
+  teacherLoginDialog.close();
+  showView("teacher");
+});
 document.getElementById("studentHome").addEventListener("click",()=>showView("home"));
-document.getElementById("teacherHome").addEventListener("click",()=>showView("home"));
+document.getElementById("teacherHome").addEventListener("click",()=>{teacherAuthenticated=false;showView("home");});
 
 init();
+
+
+// Gestione archivio docente: modifiche locali, esportazione e cestino.
+function persist(){ localStorage.setItem(STORAGE_KEY,JSON.stringify({questions,trash})); render(); renderTeacher(); }
+function renderTeacher(){
+  const host=document.getElementById("teacherQuestionList"); if(!host)return;
+  document.getElementById("teacherCount").textContent=`${questions.length} quesiti`;
+  document.getElementById("trashCount").textContent=trash.length;
+  host.innerHTML="";
+  questions.forEach(q=>{
+    const row=document.createElement("div"); row.className="teacher-row";
+    const title=document.createElement("div"); title.innerHTML=`<strong>${escapeHtml(q.id)}</strong><span>${escapeHtml(q.argomento||q.descrizione||"Argomento non indicato")}</span><small>${statoLabel(q)}</small>`;
+    const actions=document.createElement("div"); actions.className="row-actions";
+    const view=document.createElement("button"); view.className="open-btn"; view.textContent="Visualizza"; view.addEventListener("click",()=>showDetail(q.id));
+    actions.append(view); row.append(title,actions); host.append(row);
+  });
+}
+function openEditor(id){
+  const q=questions.find(x=>x.id===id); if(!q)return; editingId=id;
+  document.getElementById("editQuestionId").textContent="QUESITO "+id;
+  document.getElementById("editDescription").value=q.descrizione||q.argomento||"";
+  document.getElementById("editTopic").value=q.argomento||"";
+  document.getElementById("editArea").value=q.ambito||"Numeri";
+  document.getElementById("editAnswer").value=q.risposta||"";
+  document.getElementById("editExplanation").value=q.spiegazione||"";
+  document.getElementById("editDone").value=q.statoSvolgimento || (q.svoltoInClasse ? "sempre" : "mai");
+  dialog.close(); document.getElementById("editDialog").showModal();
+}
+function moveToTrash(id){
+  const q=questions.find(x=>x.id===id); if(!q)return;
+  if(!confirm(`Spostare ${id} nel cestino? Potrai recuperarlo in seguito.`))return;
+  questions=questions.filter(x=>x.id!==id); trash.push({...q,eliminatoIl:new Date().toISOString()});
+  dialog.close(); persist();
+}
+document.getElementById("editForm").addEventListener("submit",e=>{
+  e.preventDefault(); const q=questions.find(x=>x.id===editingId); if(!q)return;
+  q.descrizione=document.getElementById("editDescription").value.trim();
+  q.argomento=document.getElementById("editTopic").value.trim();
+  q.ambito=document.getElementById("editArea").value;
+  q.risposta=document.getElementById("editAnswer").value.trim();
+  q.spiegazione=document.getElementById("editExplanation").value.trim();
+  q.statoSvolgimento=document.getElementById("editDone").value;
+  q.svoltoInClasse=q.statoSvolgimento==="sempre";
+  document.getElementById("editDialog").close(); persist();
+});
+document.getElementById("closeEditDialog").addEventListener("click",()=>document.getElementById("editDialog").close());
+document.getElementById("cancelEdit").addEventListener("click",()=>document.getElementById("editDialog").close());
+document.getElementById("exportArchive").addEventListener("click",()=>{
+  const blob=new Blob([JSON.stringify(questions,null,2)],{type:"application/json"});
+  const url=URL.createObjectURL(blob); const a=document.createElement("a"); a.href=url; a.download="invalsi_math_data_aggiornato.json"; a.click(); URL.revokeObjectURL(url);
+});
+document.getElementById("showTrash").addEventListener("click",()=>{
+  if(!trash.length){alert("Il cestino è vuoto.");return;}
+  const lines=trash.map((q,i)=>`${i+1}. ${q.id} – ${q.descrizione||q.argomento||"Senza descrizione"}`).join("\n");
+  const choice=prompt("Cestino (inserisci il numero per recuperare, oppure Annulla):\n"+lines);
+  const index=Number(choice)-1; if(Number.isInteger(index)&&index>=0&&index<trash.length){const restored=trash.splice(index,1)[0];delete restored.eliminatoIl;questions.push(restored);persist();}
+});

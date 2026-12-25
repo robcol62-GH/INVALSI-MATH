@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#173b68">
-  <title>INVALSI Math – Prototipo</title>
+  <title>INVALSI Math – Versione 1.9.1</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -15,7 +15,7 @@
       <div class="brand-title-row"><h1>INVALSI MATH</h1><span class="brand-byline">by Prof. Roberto Colombo</span></div>
       <p>Allenamento e strumenti per il docente · Grado 13</p>
     </div>
-    <span class="prototype-tag">PROTOTIPO 1.2</span>
+    <span class="prototype-tag">PROTOTIPO 1.9.1</span>
   </header>
 
   <main>
@@ -57,10 +57,7 @@
           <option>Numeri</option><option>Spazio e figure</option>
           <option>Relazioni e funzioni</option><option>Dati e previsioni</option>
         </select>
-        <select id="typeFilter" aria-label="Filtra per tipologia">
-          <option value="">Tutte le tipologie</option>
-          <option>Manutenzione</option><option>Ricontestualizzazione</option><option>Liceo Scientifico</option><option>Istituto Tecnico</option><option>Liceo Scientifico e Istituto Tecnico</option>
-        </select>
+
       </section>
       <div class="section-heading">
         <div><p class="eyebrow blue">IL TUO ALLENAMENTO</p><h2>Quesiti disponibili</h2></div>
@@ -76,13 +73,26 @@
       </div>
       <p class="intro-copy teacher-intro">L'area docente raccoglierà gli strumenti per gestire l'archivio e preparare esercitazioni.</p>
       <div class="teacher-tools">
-        <article class="teacher-tool"><span class="tool-icon">▤</span><div><h3>Gestione archivio</h3><p>Consulta i quesiti e personalizza argomenti, tag e campi utili alla ricerca.</p><span class="tool-status">In progettazione</span></div></article>
+        <article class="teacher-tool"><span class="tool-icon">▤</span><div class="tool-main"><h3>Gestione archivio</h3><p>Modifica le schede, indica gli argomenti svolti ed elimina i quesiti non utili.</p><div class="manage-actions"><button id="exportArchive" class="submit-btn" type="button">Esporta archivio aggiornato</button><button id="showTrash" class="back-home" type="button">Cestino (<span id="trashCount">0</span>)</button></div><p class="storage-note">Le modifiche vengono salvate in questo browser. Per conservarle o trasferirle, esporta il JSON aggiornato.</p></div></article>
         <article class="teacher-tool"><span class="tool-icon">＋</span><div><h3>Crea un quesito simile</h3><p>Parti da un quesito esistente e prepara una nuova versione con dati e valori differenti.</p><span class="tool-status">In progettazione</span></div></article>
         <article class="teacher-tool"><span class="tool-icon">⤨</span><div><h3>Componi un'esercitazione</h3><p>Estrai casualmente i quesiti secondo i criteri scelti ed esporta il documento Word, con versione studente e soluzioni docente.</p><span class="tool-status">In progettazione</span></div></article>
       </div>
+      <div class="teacher-list-heading"><h3>Archivio domande</h3><span id="teacherCount" class="muted"></span></div>
+      <section id="teacherQuestionList" class="teacher-question-list"></section>
     </section>
   </main>
 
+
+  <dialog id="teacherLoginDialog" class="login-dialog">
+    <form id="teacherLoginForm">
+      <div class="dialog-head"><div><span class="eyebrow blue">AREA RISERVATA</span><h2>Accesso docente</h2></div><button class="close-btn" id="closeTeacherLogin" type="button" aria-label="Chiudi">×</button></div>
+      <p>Inserisci la password giornaliera per accedere agli strumenti docente.</p>
+      <label class="login-label" for="teacherPassword">Password</label>
+      <input id="teacherPassword" type="password" inputmode="numeric" autocomplete="off" required placeholder="Inserisci la password">
+      <p id="teacherLoginError" class="login-error" hidden>Password non corretta. Riprova.</p>
+      <div class="login-actions"><button class="submit-btn" type="submit">Accedi</button></div>
+    </form>
+  </dialog>
 
   <dialog id="detailDialog">
     <div class="dialog-head">
@@ -105,6 +115,18 @@
     </section>
     <div class="source-box"><strong>Fonte INVALSI</strong><p id="sourceShort" class="muted"></p><a id="sourceLink" class="source-link" href="#" target="_blank" rel="noopener noreferrer">Apri il quesito originale ↗</a></div>
     <p class="dialog-foot">Il quesito è mostrato come immagine tratta dal documento originale. La risposta e la spiegazione sono nascoste fino a un clic.</p>
+  </dialog>
+  <dialog id="editDialog">
+    <div class="dialog-head"><div><span class="eyebrow blue" id="editQuestionId">MODIFICA QUESITO</span><h2>Scheda del quesito</h2></div><button class="close-btn" id="closeEditDialog" type="button" aria-label="Chiudi">×</button></div>
+    <form id="editForm" class="edit-form">
+      <label>Descrizione breve<input id="editDescription" type="text" placeholder="Descrizione del quesito"></label>
+      <label>Argomento<input id="editTopic" type="text" placeholder="Es. Equazioni, probabilità, geometria..."></label>
+      <label>Ambito<select id="editArea"><option>Numeri</option><option>Spazio e figure</option><option>Relazioni e funzioni</option><option>Dati e previsioni</option></select></label>
+      <label>Risposta corretta<input id="editAnswer" type="text"></label>
+      <label>Spiegazione<textarea id="editExplanation" rows="5"></textarea></label>
+      <label>Stato dell’argomento in classe<select id="editDone"><option value="sempre">Svolto SEMPRE</option><option value="mai">Non Svolto MAI</option><option value="forse">Magari SÌ</option></select></label>
+      <div class="edit-actions"><button class="back-home" id="cancelEdit" type="button">Annulla</button><button class="submit-btn" type="submit">Salva modifiche</button></div>
+    </form>
   </dialog>
   <dialog id="imageZoomDialog" class="image-zoom-dialog" aria-label="Immagine del quesito ingrandita">
     <div class="image-zoom-toolbar">
