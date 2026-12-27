@@ -7,7 +7,7 @@ const STORAGE_KEY = "invalsiMathArchive_v18";
 const LEGACY_STORAGE_KEY = "invalsiMathArchive_v17";
 function statoLabel(q){
   const stato=q.statoSvolgimento || (q.svoltoInClasse ? "sempre" : "mai");
-  return stato==="sempre" ? "Svolto SEMPRE" : stato==="mai" ? "Non Svolto MAI" : "Magari SÌ";
+  return stato==="sempre" ? "SEMPRE" : stato==="mai" ? "MAI" : "A VOLTE";
 }
 const list = document.getElementById("questionList");
 const search = document.getElementById("searchInput");
