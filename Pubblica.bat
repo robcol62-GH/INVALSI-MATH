@@ -1,3 +1,44 @@
+@echo off
+setlocal
+
+ echo ========================================
+ echo       PUBBLICAZIONE INVALSI MATH
+ echo ========================================
+ echo.
+
+REM Cartella operativa del progetto
+cd /d "C:\Sviluppo\Progetti\Invalsi_Math"
+if errorlevel 1 goto errore_cartella
+
+REM Verifica che la cartella sia un repository Git
+ git rev-parse --is-inside-work-tree >nul 2>&1
+if errorlevel 1 goto errore_git
+
+REM Verifica branch
+for /f "delims=" %%B in ('git branch --show-current') do set BRANCH=%%B
+if not "%BRANCH%"=="main" goto errore_branch
+
+REM Verifica repository remoto
+for /f "delims=" %%R in ('git remote get-url origin 2^>nul') do set REMOTO=%%R
+if not "%REMOTO%"=="https://github.com/robcol62-GH/INVALSI-MATH.git" goto errore_remoto
+
+echo [1/3] Aggiungo le modifiche...
+git add .
+if errorlevel 1 goto errore
+
+echo.
+echo [2/3] Controllo le modifiche...
+git diff --cached --quiet
+if not errorlevel 1 (
+    echo Nessuna modifica da pubblicare.
+    goto fine
+)
+
+echo.
+git status --short
+echo.
+set /p CONFERMA=Vuoi creare il commit e pubblicare queste modifiche? (S/N):
+if /I not "%CONFERMA%"=="S" goto annullato
 
 git commit -m "Aggiornamento INVALSI MATH"
 if errorlevel 1 goto errore

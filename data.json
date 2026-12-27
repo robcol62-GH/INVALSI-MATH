@@ -9,7 +9,7 @@
     "dimensione": "Risolvere problemi",
     "tipologia": "Manutenzione",
     "livello": 1,
-    "argomento": "Modelli algebrici e sistemi lineari",
+    "argomento": "Sistemi",
     "risposta": "B",
     "spiegazione": "Le variabili x e y rappresentano rispettivamente il costo di una margherita e di una rosa. Il costo del girasole è già noto ed è pari a 1 euro. Le due composizioni si traducono nel sistema: 5x + 3y + 1 = 23 e 4x + 5y + 1 = 29. Occorre quindi riconoscere il sistema che rispecchia correttamente quantità e costi descritti.",
     "fonte": "Descrizione della banca di domande di Matematica dell’ultimo anno della scuola secondaria di II grado – 2026",
@@ -38,8 +38,9 @@
     "fonteUrl": "https://www.invalsi.it/wp-content/uploads/2026/11/Descrizione-banca-domande-Matematica-Ultimo-anno-scuola-secondaria-II-grado.pdf#page=7",
     "contenutoDisponibile": true,
     "immagineOriginale": "images/quesiti/d01.png",
-    "statoSvolgimento": "sempre",
-    "svoltoInClasse": true
+    "descrizione": "Modelli algebrici e sistemi lineari",
+    "svoltoInClasse": true,
+    "statoSvolgimento": "sempre"
   },
   {
     "id": "D02",
@@ -51,7 +52,7 @@
     "dimensione": "Conoscere",
     "tipologia": "Manutenzione",
     "livello": 1,
-    "argomento": "Simmetria assiale del triangolo equilatero",
+    "argomento": "Geometria Piana",
     "risposta": "B",
     "spiegazione": "Un triangolo equilatero ha tre assi di simmetria. Ciascun asse passa per un vertice e per il punto medio del lato opposto, dividendo il triangolo in due parti che si sovrappongono per riflessione. Il fatto che una retta passi per il centro della figura non è, da solo, sufficiente per considerarla un asse di simmetria.",
     "fonte": "Descrizione della banca di domande di Matematica dell’ultimo anno della scuola secondaria di II grado – 2026",
@@ -80,8 +81,9 @@
     ],
     "contenutoDisponibile": true,
     "immagineOriginale": "images/quesiti/d02.png",
-    "statoSvolgimento": "sempre",
-    "svoltoInClasse": true
+    "statoSvolgimento": "forse",
+    "svoltoInClasse": false,
+    "descrizione": "Simmetria assiale del triangolo equilatero"
   },
   {
     "id": "D03",
@@ -93,7 +95,7 @@
     "dimensione": "Conoscere",
     "tipologia": "Ricontestualizzazione",
     "livello": 1,
-    "argomento": "Calcolo di funzioni con parametri",
+    "argomento": "Funzioni f(x)",
     "risposta": "10; 32; 11; 81",
     "spiegazione": "Sostituiamo x = 3 e k = 2 in ciascuna funzione:\n• 2³ + 2 = 8 + 2 = 10.\n• 2³⁺² = 2⁵ = 32.\n• 3² + 2 = 9 + 2 = 11.\n• 3²⁺² = 3⁴ = 81.\nIl valore 18 è il distrattore: può derivare da una lettura non corretta dell'esponente o dell'ordine delle operazioni.",
     "fonte": "Descrizione della banca di domande di Matematica dell’ultimo anno della scuola secondaria di II grado – 2026",
@@ -124,7 +126,8 @@
     "contenutoDisponibile": true,
     "immagineOriginale": "images/quesiti/d03.png",
     "statoSvolgimento": "sempre",
-    "svoltoInClasse": true
+    "svoltoInClasse": true,
+    "descrizione": "Calcolo di funzioni con parametri"
   },
   {
     "id": "D04",
@@ -136,7 +139,7 @@
     "dimensione": "Risolvere problemi",
     "tipologia": "Manutenzione",
     "livello": 1,
-    "argomento": "Calcolare una distanza a partire da una relazione espressa verbalmente o interpretando un grafico lineare",
+    "argomento": "Grafici",
     "risposta": "30",
     "spiegazione": "Dal testo e dal grafico si ricava che 6 litri permettono di percorrere 180 km. Per sapere quanti chilometri si percorrono con 1 litro, dividiamo 180 per 6: 180 ÷ 6 = 30 km.",
     "fonte": "Descrizione della banca di domande di Matematica dell’ultimo anno della scuola secondaria di II grado – 2026",
@@ -146,7 +149,8 @@
     "contenutoDisponibile": true,
     "immagineOriginale": "images/quesiti/d04.png",
     "statoSvolgimento": "sempre",
-    "svoltoInClasse": true
+    "svoltoInClasse": true,
+    "descrizione": "Calcolare una distanza a partire da una relazione espressa verbalmente o interpretando un grafico lineare"
   },
   {
     "id": "D05",
@@ -158,7 +162,7 @@
     "dimensione": "Risolvere problemi",
     "tipologia": "Manutenzione",
     "livello": 1,
-    "argomento": "Calcolare un consumo a partire da una relazione espressa verbalmente o dalla lettura di un grafico lineare",
+    "argomento": "Grafici",
     "risposta": "4",
     "spiegazione": "Dal grafico si legge che 120 km corrispondono a 4 litri. Possiamo anche usare la proporzione: 6 : 180 = x : 120. Quindi x = (6 × 120) ÷ 180 = 4 litri.",
     "fonte": "Descrizione della banca di domande di Matematica dell’ultimo anno della scuola secondaria di II grado – 2026",
@@ -168,7 +172,8 @@
     "contenutoDisponibile": true,
     "immagineOriginale": "images/quesiti/d05.png",
     "statoSvolgimento": "sempre",
-    "svoltoInClasse": true
+    "svoltoInClasse": true,
+    "descrizione": "Calcolare un consumo a partire da una relazione espressa verbalmente o dalla lettura di un grafico lineare"
   },
   {
     "id": "D06",
@@ -180,7 +185,7 @@
     "dimensione": "Risolvere problemi",
     "tipologia": "Manutenzione",
     "livello": 1,
-    "argomento": "Individuare una variazione in percentuale, ricavando le informazioni necessarie da un grafico lineare",
+    "argomento": "Grafici",
     "risposta": "A · 20%",
     "spiegazione": "Nel grafico, per la malattia A i casi passano da 100 a maggio a 80 a giugno: diminuiscono di 20. La variazione percentuale si calcola rispetto al valore iniziale: 20 ÷ 100 × 100 = 20%. La risposta corretta è A.",
     "fonte": "Descrizione della banca di domande di Matematica dell’ultimo anno della scuola secondaria di II grado – 2026",
@@ -190,7 +195,8 @@
     "contenutoDisponibile": true,
     "immagineOriginale": "images/quesiti/d06.png",
     "statoSvolgimento": "sempre",
-    "svoltoInClasse": true
+    "svoltoInClasse": true,
+    "descrizione": "Individuare una variazione in percentuale, ricavando le informazioni necessarie da un grafico lineare"
   },
   {
     "id": "D07",
@@ -202,9 +208,9 @@
     "dimensione": "Risolvere problemi",
     "tipologia": "Manutenzione",
     "livello": 2,
-    "argomento": "Calcolare il numero di pagine stampate in un minuto da due stampanti, dati alcuni vincoli",
+    "argomento": "Problemi x",
     "risposta": "C",
-    "spiegazione": "",
+    "spiegazione": "P + 3P = 24 => P = 6 al minuto\nSe cambio la stampante più lenta => 3P+3P = 6P = 6*6 = 36",
     "fonte": "Descrizione della banca di domande di Matematica dell’ultimo anno della scuola secondaria di II grado – 2026",
     "pagina": "PDF pagina 15",
     "nota": "Scheda catalografica. Per consultare testo, figura, opzioni e commenti originali, aprire il documento INVALSI. Il contenuto originale non è riprodotto in questa scheda.",
@@ -212,7 +218,8 @@
     "contenutoDisponibile": true,
     "immagineOriginale": "images/quesiti/d07.png",
     "statoSvolgimento": "sempre",
-    "svoltoInClasse": true
+    "svoltoInClasse": true,
+    "descrizione": "Calcolare il numero di pagine stampate in un minuto da due stampanti, dati alcuni vincoli"
   },
   {
     "id": "D08",
@@ -224,7 +231,7 @@
     "dimensione": "Risolvere problemi",
     "tipologia": "Manutenzione",
     "livello": 2,
-    "argomento": "Individuare la tariffa più conveniente dato il numero di copie di una fotocopiatrice, utilizzando le informazi",
+    "argomento": "Problemi di Scelta",
     "risposta": "Offerta X",
     "spiegazione": "",
     "fonte": "Descrizione della banca di domande di Matematica dell’ultimo anno della scuola secondaria di II grado – 2026",
@@ -234,7 +241,8 @@
     "contenutoDisponibile": true,
     "immagineOriginale": "images/quesiti/d08.png",
     "statoSvolgimento": "sempre",
-    "svoltoInClasse": true
+    "svoltoInClasse": true,
+    "descrizione": "Individuare la tariffa più conveniente dato il numero di copie di una fotocopiatrice, utilizzando le informazioni nella tabella"
   },
   {
     "id": "D09",
@@ -246,7 +254,7 @@
     "dimensione": "Conoscere",
     "tipologia": "Manutenzione",
     "livello": 2,
-    "argomento": "Stimare la larghezza di uno schermo rettangolare, conoscendo l'altezza e la misura della diagonale",
+    "argomento": "Geometria Piana",
     "risposta": "D",
     "spiegazione": "",
     "fonte": "Descrizione della banca di domande di Matematica dell’ultimo anno della scuola secondaria di II grado – 2026",
@@ -256,7 +264,8 @@
     "contenutoDisponibile": true,
     "immagineOriginale": "images/quesiti/d09.png",
     "statoSvolgimento": "sempre",
-    "svoltoInClasse": true
+    "svoltoInClasse": true,
+    "descrizione": "Stimare la larghezza di uno schermo rettangolare, conoscendo l'altezza e la misura della diagonale"
   },
   {
     "id": "D10",
@@ -277,8 +286,9 @@
     "fonteUrl": "https://www.invalsi.it/wp-content/uploads/2026/11/Descrizione-banca-domande-Matematica-Ultimo-anno-scuola-secondaria-II-grado.pdf#page=20",
     "contenutoDisponibile": true,
     "immagineOriginale": "images/quesiti/d10.png",
-    "statoSvolgimento": "sempre",
-    "svoltoInClasse": true
+    "statoSvolgimento": "mai",
+    "svoltoInClasse": false,
+    "descrizione": "Riconoscere caratteristiche di una sezione piana di un cubo"
   },
   {
     "id": "D11",
@@ -290,7 +300,7 @@
     "dimensione": "Conoscere",
     "tipologia": "Ricontestualizzazione",
     "livello": 2,
-    "argomento": "Individuare il grafico che rappresenta una funzione, note alcune sue proprietà",
+    "argomento": "Funzioni",
     "risposta": "A",
     "spiegazione": "",
     "fonte": "Descrizione della banca di domande di Matematica dell’ultimo anno della scuola secondaria di II grado – 2026",
@@ -300,7 +310,8 @@
     "contenutoDisponibile": true,
     "immagineOriginale": "images/quesiti/d11.png",
     "statoSvolgimento": "sempre",
-    "svoltoInClasse": true
+    "svoltoInClasse": true,
+    "descrizione": "Individuare il grafico che rappresenta una funzione, note alcune sue proprietà"
   },
   {
     "id": "D12",
@@ -312,7 +323,7 @@
     "dimensione": "Conoscere",
     "tipologia": "Liceo Scientifico e Istituto tecnico",
     "livello": 2,
-    "argomento": "Ricavare il valore di una funzione in un punto dalla lettura del grafico o dall’equazione della retta tangente",
+    "argomento": "Funzioni (fx)",
     "risposta": "3",
     "spiegazione": "",
     "fonte": "Descrizione della banca di domande di Matematica dell’ultimo anno della scuola secondaria di II grado – 2026",
@@ -322,7 +333,8 @@
     "contenutoDisponibile": true,
     "immagineOriginale": "images/quesiti/d12.png",
     "statoSvolgimento": "sempre",
-    "svoltoInClasse": true
+    "svoltoInClasse": true,
+    "descrizione": "Ricavare il valore di una funzione in un punto dalla lettura del grafico o dall’equazione della retta tangente"
   },
   {
     "id": "D13",
@@ -334,7 +346,7 @@
     "dimensione": "Conoscere",
     "tipologia": "Manutenzione",
     "livello": 2,
-    "argomento": "Calcolare una probabilità secondo la definizione classica",
+    "argomento": "Probabilità",
     "risposta": "13/25 o forme equivalenti",
     "spiegazione": "",
     "fonte": "Descrizione della banca di domande di Matematica dell’ultimo anno della scuola secondaria di II grado – 2026",
@@ -343,8 +355,9 @@
     "fonteUrl": "https://www.invalsi.it/wp-content/uploads/2026/11/Descrizione-banca-domande-Matematica-Ultimo-anno-scuola-secondaria-II-grado.pdf#page=24",
     "contenutoDisponibile": true,
     "immagineOriginale": "images/quesiti/d13.png",
-    "statoSvolgimento": "sempre",
-    "svoltoInClasse": true
+    "statoSvolgimento": "forse",
+    "svoltoInClasse": false,
+    "descrizione": "Calcolare una probabilità secondo la definizione classica"
   },
   {
     "id": "D14",
@@ -356,7 +369,7 @@
     "dimensione": "Conoscere",
     "tipologia": "Liceo Scientifico",
     "livello": 3,
-    "argomento": "[PDFPAGE 26] Descrizione della banca di domande di Matematica dell’ultimo anno della scuola secondaria di II g",
+    "argomento": "Disequazioni",
     "risposta": "C",
     "spiegazione": "",
     "fonte": "Descrizione della banca di domande di Matematica dell’ultimo anno della scuola secondaria di II grado – 2026",
@@ -366,7 +379,8 @@
     "contenutoDisponibile": true,
     "immagineOriginale": "images/quesiti/d14.png",
     "statoSvolgimento": "sempre",
-    "svoltoInClasse": true
+    "svoltoInClasse": true,
+    "descrizione": "Disequazione Irrazionale"
   },
   {
     "id": "D15",
@@ -378,7 +392,7 @@
     "dimensione": "Conoscere",
     "tipologia": "Ricontestualizzazione",
     "livello": 3,
-    "argomento": "Individuare il grafico simmetrico rispetto all'asse delle ascisse di un grafico rappresentato nel piano cartes",
+    "argomento": "Grafico",
     "risposta": "A",
     "spiegazione": "",
     "fonte": "Descrizione della banca di domande di Matematica dell’ultimo anno della scuola secondaria di II grado – 2026",
@@ -388,7 +402,8 @@
     "contenutoDisponibile": true,
     "immagineOriginale": "images/quesiti/d15.png",
     "statoSvolgimento": "sempre",
-    "svoltoInClasse": true
+    "svoltoInClasse": true,
+    "descrizione": "Individuare il grafico simmetrico rispetto all'asse delle ascisse di un grafico rappresentato nel piano cartes"
   },
   {
     "id": "D16",
@@ -400,7 +415,7 @@
     "dimensione": "Conoscere",
     "tipologia": "Ricontestualizzazione",
     "livello": 3,
-    "argomento": "Riconoscere l'insieme delle soluzioni della disequazione f(x) > g(x) a partire dai grafici delle due funzioni",
+    "argomento": "Disequazioni Grafiche",
     "risposta": "B",
     "spiegazione": "",
     "fonte": "Descrizione della banca di domande di Matematica dell’ultimo anno della scuola secondaria di II grado – 2026",
@@ -410,7 +425,8 @@
     "contenutoDisponibile": true,
     "immagineOriginale": "images/quesiti/d16.png",
     "statoSvolgimento": "sempre",
-    "svoltoInClasse": true
+    "svoltoInClasse": true,
+    "descrizione": "Riconoscere l'insieme delle soluzioni della disequazione f(x) > g(x) a partire dai grafici delle due funzioni"
   },
   {
     "id": "D17",
@@ -431,8 +447,9 @@
     "fonteUrl": "https://www.invalsi.it/wp-content/uploads/2026/11/Descrizione-banca-domande-Matematica-Ultimo-anno-scuola-secondaria-II-grado.pdf#page=31",
     "contenutoDisponibile": true,
     "immagineOriginale": "images/quesiti/d17.png",
-    "statoSvolgimento": "sempre",
-    "svoltoInClasse": true
+    "statoSvolgimento": "forse",
+    "svoltoInClasse": false,
+    "descrizione": "Individuare proprietà di una funzione esponenziale traslata, data la sua espressione analitica"
   },
   {
     "id": "D18",
